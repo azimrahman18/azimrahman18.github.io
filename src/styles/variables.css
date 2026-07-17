@@ -1,0 +1,57 @@
+:root {
+  /* Rhye-inspired charcoal / cream */
+  --bg: #0c0c0c;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --bg4: #222222;
+  --bg5: #2a2a2a;
+  --bg-card: rgba(26, 26, 26, 0.92);
+
+  --cream: #eeece6;
+  --cream2: #f2f1ed;
+  --cream3: #f7f6f3;
+
+  --accent: #c4a574;
+  --accent-dim: rgba(196, 165, 116, 0.15);
+  --accent-border: rgba(196, 165, 116, 0.35);
+
+  --white: #eeece6;
+  --text: #a8a8a8;
+  --text2: #cccccc;
+  --muted: #888888;
+  --muted2: #555555;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.14);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-2xl: 120px;
+
+  --container: 1280px;
+  --section-x: clamp(16px, 4.5vw, 60px);
+  --section-y: clamp(56px, 10vw, 120px);
+  --nav-h: 72px;
+  --radius: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --t-fast: 0.15s;
+  --t-base: 0.35s;
+  --t-slow: 0.7s;
+
+  --z-base: 0;
+  --z-card: 10;
+  --z-overlay: 5000;
+  --z-nav: 1000;
+  --z-loader: 9000;
+  --z-cursor: 100000;
+}

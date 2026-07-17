@@ -1,0 +1,155 @@
+.panel {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.2) 0%, rgba(12, 12, 12, 0.75) 55%, rgba(12, 12, 12, 0.95) 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 8vw, 100px) var(--section-x);
+  padding-bottom: max(clamp(40px, 8vw, 100px), calc(24px + env(safe-area-inset-bottom, 0px)));
+  max-width: 720px;
+  width: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: craft;
+}
+
+.code {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9vw, 8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 28px;
+  max-width: 42ch;
+  line-height: 1.65;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Fit title to the content box whenever it’s narrow (phones + small tablets) */
+@container craft (max-width: 640px) {
+  .title {
+    font-size: clamp(1.2rem, calc(100cqi / 14.5), 2.4rem);
+    letter-spacing: -0.05em;
+  }
+}
+
+@container craft (max-width: 400px) {
+  .title {
+    font-size: clamp(1.15rem, calc(100cqi / 15), 1.9rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .panel {
+    min-height: 85vh;
+    min-height: 85svh;
+  }
+
+  .content {
+    padding-block: clamp(48px, 10vw, 72px);
+  }
+
+  .desc {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  /* Viewport fallback — guarantees fit even without cqi support */
+  .title {
+    font-size: min(2.4rem, calc((100vw - 2 * var(--section-x)) / 14.5));
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    min-height: 78vh;
+    min-height: 78svh;
+    align-items: flex-end;
+  }
+
+  .code {
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: min(1.85rem, calc((100vw - 2 * var(--section-x)) / 15));
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .desc {
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .row :global(.btn-ghost) {
+    width: 100%;
+    justify-content: center;
+  }
+}

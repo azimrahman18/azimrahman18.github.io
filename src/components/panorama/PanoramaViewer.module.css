@@ -1,0 +1,111 @@
+.viewer {
+  position: relative;
+  width: 100%;
+  height: min(70vh, 640px);
+  height: min(70svh, 640px);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.viewer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.loading::after {
+  content: 'Loading…';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 12, 12, 0.55);
+  color: var(--cream);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  z-index: 2;
+}
+
+.dragging { cursor: grabbing; }
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 10px 16px;
+  background: rgba(12, 12, 12, 0.7);
+  border: 1px solid var(--border-light);
+  color: var(--cream);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  transition: opacity var(--t-base);
+}
+
+.hidden { opacity: 0; pointer-events: none; }
+
+.compass {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: rgba(12, 12, 12, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.compass span {
+  position: absolute;
+  top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.needle {
+  width: 2px;
+  height: 18px;
+  background: var(--cream);
+  transform-origin: bottom center;
+  margin-top: -8px;
+  transition: transform 0.05s linear;
+}
+
+@media (max-width: 900px) {
+  .viewer {
+    height: min(60vh, 520px);
+    height: min(60svh, 520px);
+  }
+
+  .hint {
+    bottom: 16px;
+    padding: 8px 12px;
+    font-size: 11px;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+
+  .compass {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .viewer {
+    height: min(55vh, 420px);
+    height: min(55svh, 420px);
+  }
+}

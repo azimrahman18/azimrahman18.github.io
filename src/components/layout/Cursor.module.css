@@ -1,0 +1,36 @@
+.dot,
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100000;
+  border-radius: 50%;
+  transform: translate(-100px, -100px);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--cream);
+}
+
+.ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(238, 236, 230, 0.35);
+  transition: width var(--t-base), height var(--t-base), margin var(--t-base), border-color var(--t-base);
+}
+
+.hover {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .dot, .ring { display: none; }
+}

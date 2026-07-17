@@ -1,0 +1,110 @@
+.wrap {
+  position: relative;
+  overflow: hidden;
+  margin-top: 40px;
+  padding: 28px 0;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: logoMarquee 36s linear infinite;
+}
+
+.wrap:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 180px;
+  padding: 16px 22px;
+  margin-inline: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--cream);
+}
+
+.item img,
+.logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  /* Simple Icons SVGs are black — tint to cream */
+  filter: brightness(0) invert(0.93);
+  opacity: 0.95;
+}
+
+.item span {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg3), transparent);
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg3), transparent);
+}
+
+@keyframes logoMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 900px) {
+  .fadeLeft,
+  .fadeRight {
+    width: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    margin-top: 28px;
+    padding: 20px 0;
+  }
+
+  .item {
+    min-width: 150px;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .item img,
+  .logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .item span {
+    font-size: 12px;
+  }
+
+  .fadeLeft,
+  .fadeRight {
+    width: 28px;
+  }
+}
