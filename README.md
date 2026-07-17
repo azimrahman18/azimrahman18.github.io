@@ -19,7 +19,22 @@ Open the URL Vite prints (usually `http://localhost:5173`).
 ```bash
 npm run build    # production build → dist/
 npm run preview  # preview the production build
+npm run deploy   # build + publish dist/ to gh-pages branch
 ```
+
+## Deploy to GitHub Pages
+
+This repo is set up for [GitHub Pages](https://azimrahman18.github.io) via `gh-pages`:
+
+```bash
+npm run deploy
+```
+
+That runs `vite build` (and copies `index.html` → `404.html` for React Router), then pushes `dist/` to the `gh-pages` branch.
+
+**One-time GitHub setting:** Repo → **Settings** → **Pages** → Source: **Deploy from a branch** → Branch: `gh-pages` / `/ (root)`.
+
+Live URL: **https://azimrahman18.github.io**
 
 ## Project structure
 
